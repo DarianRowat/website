@@ -3,8 +3,8 @@ import TextType from "../components/TextType";
 
 export default function About() {
   return (
-    <section className="px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-white/10 bg-black/60 p-6 shadow-xl backdrop-blur sm:p-8">
+    <section className="px-3 py-4 sm:px-6 sm:py-10">
+      <div className="rounded-2xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur sm:p-8">
         <h1 className="text-3xl font-bold tracking-tight">About</h1>
         <p className="mt-4 text-white/85">
           This is a quick bio about me, some of my interests, as well as current and prior work experience.
@@ -35,9 +35,9 @@ export default function About() {
           </div>
 
           {/* Work History Section */}
-          <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-white/10 bg-black/60 p-6 backdrop-blur sm:p-8">
+          <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-white/10 bg-black/60 p-4 backdrop-blur sm:p-8">
             <div className="mb-6 flex items-center gap-4">
-              <h2 className="shrink-0 text-xl font-semibold tracking-tight sm:text-2xl">
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
                 Work History
               </h2>
 

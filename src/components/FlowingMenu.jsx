@@ -120,7 +120,7 @@ function MenuItem({ link, text, image, speed, textColor, marqueeBgColor, marquee
       style={{ borderTop: isFirst ? 'none' : `1px solid ${borderColor}` }}
     >
       <a
-        className="flex items-center justify-center h-full relative cursor-pointer uppercase no-underline font-semibold text-[2vh]"
+        className="flex items-center justify-center h-full relative cursor-pointer uppercase no-underline font-semibold px-3 text-base sm:text-[max(1rem,2vh)]"
         href={link}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

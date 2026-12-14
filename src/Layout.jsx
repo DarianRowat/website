@@ -4,7 +4,7 @@ import BackgroundColorBends from "./components/BackgroundColorBends";
 
 
 const linkClass = ({ isActive }) =>
-  `px-3 py-2 rounded-xl text-sm transition border ${
+  `flex min-h-11 items-center justify-center rounded-xl px-1 text-[13px] min-[360px]:px-2 min-[360px]:text-sm sm:min-h-0 sm:px-3 sm:py-2 transition border ${
     isActive ? "bg-white/5 border-white/15" : "border-transparent hover:bg-white/15"
   }`;
 
@@ -15,10 +15,10 @@ export default function Layout() {
 
       {/* Header/Nav */}
       <header className="sticky top-0 z-20 backdrop-blur bg-black/60 border-b border-white/10">
-        <div className="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+        <div className="max-w-5xl mx-auto flex flex-col items-center gap-1 px-2 pb-2 pt-3 sm:flex-row sm:justify-between sm:px-6 sm:py-4">
           <div className="font-semibold tracking-tight">Darian Rowat</div>
 
-          <nav className="flex gap-2">
+          <nav className="flex w-full justify-evenly sm:w-auto sm:gap-2">
             <NavLink to="/" end className={linkClass}>Home</NavLink>
             <NavLink to="/about" className={linkClass}>About</NavLink>
             <NavLink to="/projects" className={linkClass}>Projects</NavLink>
@@ -29,7 +29,7 @@ export default function Layout() {
       </header>
 
       {/* Page */}
-      <main className="relative z-10 flex-1 max-w-5xl mx-auto w-full">
+      <main className="relative flex-1 max-w-5xl mx-auto w-full">
         <Outlet />
       </main>
 

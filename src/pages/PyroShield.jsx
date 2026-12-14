@@ -67,10 +67,10 @@ export default function PyroShield() {
   }, []);
 
   return (
-    <section className="px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-white/10 bg-black/60 p-6 shadow-xl backdrop-blur sm:p-8">
+    <section className="px-3 py-4 sm:px-6 sm:py-10">
+      <div className="rounded-2xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur sm:p-8">
         {/* Hero */}
-        <div className="grid gap-8 rounded-2xl border border-white/10 bg-black/80 p-6 md:grid-cols-2 md:items-center sm:p-8">
+        <div className="grid grid-cols-1 gap-4 sm:gap-8 rounded-2xl border border-white/10 bg-black/80 p-3 md:grid-cols-2 md:items-center sm:p-8">
           {/* Logo */}
           <div className="flex items-center justify-center">
             <img
@@ -96,7 +96,7 @@ export default function PyroShield() {
 
         {/* Demo Video */}
         <div className="mb-6 mt-10 flex items-center gap-4">
-          <h2 className="shrink-0 text-xl font-semibold tracking-tight sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
             Project Explosion Animation
           </h2>
 
@@ -117,7 +117,7 @@ export default function PyroShield() {
 
         {/* Image section header */}
         <div className="mb-6 mt-10 flex items-center gap-4">
-          <h2 className="shrink-0 text-xl font-semibold tracking-tight sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
             Rendered Images in Fusion 360
           </h2>
 
@@ -150,13 +150,13 @@ export default function PyroShield() {
           onMouseDown={() => setActiveImage(null)}
         >
           <div
-            className="relative flex max-h-[95vh] w-full max-w-7xl items-center justify-center"
+            className="relative flex max-h-[95dvh] w-full max-w-7xl items-center justify-center"
             onMouseDown={(event) => event.stopPropagation()}
           >
             <img
               src={activeImage.src}
               alt={activeImage.alt}
-              className="max-h-[90vh] max-w-full rounded-xl object-contain shadow-2xl"
+              className="max-h-[90dvh] max-w-full rounded-xl object-contain shadow-2xl"
             />
 
             <button

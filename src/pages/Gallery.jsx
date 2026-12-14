@@ -221,8 +221,8 @@ export default function Gallery() {
   }, [active, activeIndex, items]);
 
   return (
-    <section className="px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-white/10 bg-black/60 p-6 shadow-xl backdrop-blur sm:p-8">
+    <section className="px-3 py-4 sm:px-6 sm:py-10">
+      <div className="rounded-2xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur sm:p-8">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Gallery
         </h2>
@@ -266,14 +266,14 @@ export default function Gallery() {
             className="w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-black/60 backdrop-blur"
             onMouseDown={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/10 px-2 py-2 sm:px-4 sm:py-3">
               <div className="text-sm text-white/70">
                 {activeIndex + 1} / {items.length}
               </div>
 
               <div className="flex gap-2">
                 <button
-                  className="rounded-lg bg-white/10 px-3 py-1 text-sm transition hover:bg-white/20"
+                  className="rounded-lg bg-white/10 min-h-11 px-2 sm:px-3 text-sm transition hover:bg-white/20"
                   onClick={() =>
                     setActiveId(
                       items[
@@ -286,7 +286,7 @@ export default function Gallery() {
                 </button>
 
                 <button
-                  className="rounded-lg bg-white/10 px-3 py-1 text-sm transition hover:bg-white/20"
+                  className="rounded-lg bg-white/10 min-h-11 px-2 sm:px-3 text-sm transition hover:bg-white/20"
                   onClick={() =>
                     setActiveId(
                       items[(activeIndex + 1) % items.length].id
@@ -297,7 +297,7 @@ export default function Gallery() {
                 </button>
 
                 <button
-                  className="rounded-lg bg-white/10 px-3 py-1 text-sm transition hover:bg-white/20"
+                  className="rounded-lg bg-white/10 min-h-11 px-2 sm:px-3 text-sm transition hover:bg-white/20"
                   onClick={() => setActiveId(null)}
                 >
                   Close
@@ -308,7 +308,7 @@ export default function Gallery() {
             <img
               src={active.img}
               alt=""
-              className="max-h-[80vh] w-full bg-black object-contain"
+              className="max-h-[min(80dvh,calc(100dvh-6rem))] w-full bg-black object-contain"
             />
           </div>
         </div>

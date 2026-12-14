@@ -26,15 +26,15 @@ export default function Projects() {
   ];
 
   return (
-    <section className="px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-white/10 bg-black/60 p-6 shadow-xl backdrop-blur sm:p-8">
+    <section className="px-3 py-4 sm:px-6 sm:py-10">
+      <div className="rounded-2xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur sm:p-8">
         <h2 className="text-3xl font-bold tracking-tight">Projects</h2>
         <p className="mt-3 text-white/85">
           Some of the engineering projects I've worked on in school and during my free time. Click on a project to learn more about it.
         </p>
 
         {/* Flowing Menu */}
-        <div className="mt-6 relative h-[500px] overflow-hidden rounded-2xl border border-white/10">
+        <div className="mt-6 relative h-80 sm:h-[500px] overflow-hidden rounded-2xl border border-white/10">
           <FlowingMenu
             items={items}
             speed={15}
