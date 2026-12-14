@@ -64,6 +64,7 @@
   height: clamp(42px, 7vw, 62px);
   border-radius: 50%;
   touch-action: manipulation;
+  will-change: transform;
 }
 
 .bee svg {

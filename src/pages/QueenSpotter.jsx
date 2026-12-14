@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Pause, Play } from "lucide-react";
 import BroodFrame from "../components/BroodFrame";
 import useBeeMotion from "./useBeeMotion";
 import "./QueenSpotter.css";
 
-function Bee({ queen, marked }) {
+const Bee = memo(function Bee({ queen, marked }) {
   return (
-    <svg viewBox="0 0 48 64" aria-hidden="true" className="h-full w-full drop-shadow-md">
+    <svg viewBox="0 0 48 64" aria-hidden="true" className="h-full w-full">
       <g stroke="#21150d" strokeWidth="2" strokeLinecap="round" fill="none">
         <path d="M21 13 15 5m12 8 6-8M20 24 10 18 8 12m20 12 10-6 2-6M18 28 6 26 3 31m27-3 12-2 3 5M18 32 9 40 8 47m22-15 9 8 1 7" />
         <path fill={queen ? "#d47826" : "#f4ad32"} d={queen
@@ -35,7 +35,7 @@ function Bee({ queen, marked }) {
       )}
     </svg>
   );
-}
+});
 
 function round(score) {
   const workers = 15 + 3 * score;
@@ -47,16 +47,16 @@ function round(score) {
 }
 
 function timeCap(score) {
-  const seconds = [30, 28, 25, 20, 15, 14, 13, 12, 11];
-  return (seconds[score] ?? 10) * 1000;
+  const seconds = [30, 28, 25, 20, 15, 14, 13, 12, 11, 10, 9, 9, 8, 8, 7, 6, 5, 5, 4];
+  return (seconds[score] ?? 3) * 1000;
 }
 
 function newFrame(score) {
   return { score, bees: round(score), seed: Math.floor(Math.random() * 4294967296) };
 }
 
-function start() {
-  return { phase: "playing", ...newFrame(0), deadline: Date.now() + timeCap(0), feedback: "" };
+function start(time) {
+  return { phase: "playing", ...newFrame(0), deadline: time + timeCap(0), feedback: "" };
 }
 
 export default function QueenSpotter() {
@@ -74,17 +74,24 @@ export default function QueenSpotter() {
 
   useEffect(() => {
     if (!playing) return;
-    const timer = setInterval(() => {
+    // Update only when the displayed second changes, using the absolute deadline.
+    let timer;
+    function tick() {
       const time = Date.now();
       setNow(time);
-      if (time >= deadline) setGame(g => g.deadline === deadline ? { ...g, phase: "over", remaining: 0 } : g);
-    }, 100);
+      if (time >= deadline) {
+        setGame(g => g.deadline === deadline ? { ...g, phase: "over", remaining: 0 } : g);
+        return;
+      }
+      timer = setTimeout(tick, (deadline - time) % 1000 || 1000);
+    }
+    tick();
     function visibility() {
       if (document.hidden) pause();
     }
     document.addEventListener("visibilitychange", visibility);
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [playing, deadline]);
@@ -103,13 +110,14 @@ export default function QueenSpotter() {
   }
 
   function begin() {
-    setNow(Date.now());
-    setGame(phase === "paused" ? { ...game, phase: "playing", deadline: Date.now() + remaining } : start());
+    const time = Date.now();
+    setNow(time);
+    setGame(phase === "paused" ? { ...game, phase: "playing", deadline: time + remaining } : start(time));
   }
 
   return (
     <section className="px-3 py-3 sm:px-6 sm:py-6">
-      <div className="rounded-2xl border border-white/10 bg-black/70 p-3 shadow-xl backdrop-blur sm:p-6">
+      <div className="rounded-2xl border border-white/10 bg-black/70 p-3 shadow-xl sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link to="/arcade" className="inline-flex min-h-11 items-center gap-2 text-sm text-highlight hover:underline">
             <ArrowLeft size={18} aria-hidden="true" /> Arcade
@@ -157,12 +165,12 @@ export default function QueenSpotter() {
             </div>
           )}
         </BroodFrame>
-        {phase === "over" ? (
+        {phase === "over" && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <p role="status">Time's up! You found {score} {score === 1 ? "queen" : "queens"}.</p>
             <button className="min-h-11 rounded-xl bg-highlight px-4 font-semibold text-bg" onClick={begin}>Play again</button>
           </div>
-        ) : <p className="mt-3 text-center text-sm text-white/80">Find the queen for up to 4 extra seconds. The time limit drops to 10s by round 10. Each worker costs 3s.</p>}
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useMatch } from "react-router-dom";
 //import BackgroundLiquidEther from "./components/BackgroundLiquidEther";
 import BackgroundColorBends from "./components/BackgroundColorBends";
 
@@ -9,9 +9,12 @@ const linkClass = ({ isActive }) =>
   }`;
 
 export default function Layout() {
+  const inGame = useMatch("/arcade/queen-spotter");
   return (
     <div className="min-h-screen flex flex-col text-white relative">
-      <BackgroundColorBends />
+      {inGame ? (
+        <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gradient-to-br from-teal-950 via-bg to-indigo-950" />
+      ) : <BackgroundColorBends />}
 
       {/* Header/Nav */}
       <header className="sticky top-0 z-20 backdrop-blur bg-black/60 border-b border-white/10">
