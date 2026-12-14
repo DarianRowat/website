@@ -27,6 +27,21 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # Pages can serve cached HTML for ten minutes after replacing the site.
+      - name: Keep previous bundles available for cached pages
+        env:
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          # The first recovery deployment also needs the pre-mobile bundles.
+          if [[ "$PREVIOUS" == 27a7de60434243ac8842961b00a8abc1da6b1c4c ]]; then
+            PREVIOUS=c36da9462fd7fdb838de6b387bc582b8ca75260e
+          fi
+          git fetch --depth=1 origin "$PREVIOUS"
+          mkdir .previous-build
+          git archive "$PREVIOUS" src index.html package.json vite.config.js tailwind.config.js postcss.config.js tsconfig.json | tar -x -C .previous-build
+          (cd .previous-build && node ../node_modules/vite/bin/vite.js build)
+          cp -n .previous-build/dist/assets/*.{css,js} dist/assets/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
