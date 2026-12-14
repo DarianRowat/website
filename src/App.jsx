@@ -6,6 +6,8 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import PyroShield from "./pages/PyroShield"; // Project pages
 import Contact from "./pages/Contact";
+import Arcade from "./pages/Arcade";
+import QueenSpotter from "./pages/QueenSpotter";
 import Gallery from "./pages/Gallery";
 
 export default function App() {
@@ -17,6 +19,8 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/pyroshield" element={<PyroShield />} />
+          <Route path="/arcade" element={<Arcade />} />
+          <Route path="/arcade/queen-spotter" element={<QueenSpotter />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/index.html" element={<Home />} />
