@@ -31,7 +31,7 @@ export default function Arcade() {
           </div>
           <div className="flex items-center justify-between gap-3 p-5 sm:p-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-highlight">Coming soon</span>
+              <span className="text-xs font-semibold uppercase tracking-widest text-highlight">Play now</span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Queen Spotter</h2>
             </div>
             <ArrowRight className="shrink-0 text-highlight" aria-hidden="true" />
